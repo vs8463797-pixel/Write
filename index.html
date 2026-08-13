@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Global Book Writers</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body, html {
+            height: 100vh;
+            width: 100vw;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0c2d43 0%, #051925 100%);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .main-container {
+            text-align: center;
+            width: 90%;
+            max-width: 400px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- Countdown Section --- */
+        .countdown-wrapper {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 2px solid #4caf50;
+            border-radius: 15px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .countdown-timer {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #4caf50;
+        }
+
+        .logo-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 3px solid white;
+            margin-bottom: 15px;
+            object-fit: cover;
+        }
+
+        .title { font-size: 1.4rem; font-weight: bold; margin-bottom: 20px; }
+
+        /* --- Creative Join Button --- */
+        .btn-wrapper { min-height: 70px; margin-bottom: 20px; }
+
+        .join-telegram-btn {
+            background: linear-gradient(90deg, #1a73e8, #0d47a1);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            display: none; 
+            box-shadow: 0 0 20px rgba(26, 115, 232, 0.5);
+            transition: transform 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .join-telegram-btn:active { transform: scale(0.95); }
+
+        .join-telegram-btn.show { display: inline-block; animation: popUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+        @keyframes popUp {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .feature-list { width: 100%; display: flex; flex-direction: column; gap: 10px; }
+        .feature-item {
+            background: rgba(255,255,255,0.1);
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <div class="countdown-wrapper">
+            <div style="font-size: 0.9rem;">Redirecting in</div>
+            <div id="timer" class="countdown-timer">15</div>
+        </div>
+
+        <img src="1000138320.jpg" class="logo-img">
+        <div class="title">Global Book Writers</div>
+
+        <div class="btn-wrapper">
+            <!-- Button ab click karne par bhi redirect karega -->
+            <button id="telegramBtn" class="join-telegram-btn" onclick="openTelegram()">
+                JOIN TELEGRAM 🚀
+            </button>
+        </div>
+
+        <div class="feature-list">
+            <div class="feature-item">📖 Online Writing Platform</div>
+            <div class="feature-item">🏠 Work From Home 100% Trusted</div>
+            <div class="feature-item">💰 Advance Salary After Registration</div>
+        </div>
+    </div>
+
+    <script>
+        const telegramLink = "https://t.me/+koG_x1GQcHc4OTM1";
+        
+        function openTelegram() {
+            window.location.href = telegramLink;
+        }
+
+        let count = 15;
+        const timer = document.getElementById('timer');
+        const btn = document.getElementById('telegramBtn');
+        const wrapper = document.querySelector('.countdown-wrapper');
+
+        const interval = setInterval(() => {
+            count--;
+            timer.textContent = count;
+            
+            if(count <= 0) {
+                clearInterval(interval);
+                wrapper.style.display = 'none'; 
+                btn.classList.add('show');
+                // Auto-redirect
+                openTelegram();
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
